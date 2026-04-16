@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vamsi Singh Bondili — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --accent: #7df9c2;
+    --accent2: #a78bfa;
+    --text: #f0f0f5;
+    --muted: #8888a0;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.04);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--text); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    color: var(--muted); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5vw 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(125,249,194,0.08); border: 1px solid rgba(125,249,194,0.2);
+    color: var(--accent); font-size: 0.8rem; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 2rem; width: fit-content;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: block; }
+  h1.hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800; line-height: 1.0; letter-spacing: -0.04em;
+    color: var(--text); margin-bottom: 1.5rem;
+  }
+  h1.hero-title em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    max-width: 560px; color: var(--muted); font-size: 1.1rem;
+    font-weight: 300; margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.8rem; border-radius: 100px; font-size: 0.9rem;
+    font-weight: 500; text-decoration: none; cursor: pointer; transition: all 0.25s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+  }
+  .btn-primary:hover { background: #a0ffd5; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-bg-circle {
+    position: absolute; right: -10vw; top: 50%; transform: translateY(-50%);
+    width: min(55vw, 700px); height: min(55vw, 700px); border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(125,249,194,0.07) 0%, transparent 70%);
+    border: 1px solid rgba(125,249,194,0.06);
+    pointer-events: none;
+  }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .stat-num {
+    font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+    color: var(--accent); letter-spacing: -0.03em;
+  }
+  .stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+  .section-tag {
+    font-family: var(--font-head); font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+  }
+  h2.section-title {
+    font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    margin-bottom: 3rem; color: var(--text);
+  }
+  h2.section-title span { color: var(--muted); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 1.2rem; line-height: 1.9; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .about-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem; transition: border-color 0.2s;
+  }
+  .about-card:hover { border-color: rgba(125,249,194,0.2); }
+  .about-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .about-card h4 {
+    font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.4rem;
+  }
+  .about-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+  .about-card.span2 { grid-column: span 2; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .skill-card:hover { border-color: rgba(125,249,194,0.25); transform: translateY(-4px); }
+  .skill-card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
+  .skill-icon {
+    width: 42px; height: 42px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .skill-icon.green { background: rgba(125,249,194,0.1); }
+  .skill-icon.purple { background: rgba(167,139,250,0.1); }
+  .skill-icon.blue { background: rgba(96,165,250,0.1); }
+  .skill-icon.amber { background: rgba(251,191,36,0.1); }
+  .skill-card h3 {
+    font-family: var(--font-head); font-size: 1rem; font-weight: 700; color: var(--text);
+  }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+  .skill-bar-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+  .skill-bar-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+  .skill-bar-track { height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+  .skill-bar-fill.purple { background: var(--accent2); }
+  .skill-bar-fill.blue { background: #60a5fa; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg2); }
+  .exp-wrapper { max-width: 780px; }
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .exp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .exp-logo {
+    width: 52px; height: 52px; background: #ff9900;
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-weight: 800; color: #0a0a0f; font-size: 0.85rem;
+    letter-spacing: -0.02em; flex-shrink: 0;
+  }
+  .exp-meta { flex: 1; }
+  .exp-meta h3 {
+    font-family: var(--font-head); font-size: 1.2rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.2rem;
+  }
+  .exp-meta .company { color: var(--accent); font-weight: 500; font-size: 0.9rem; }
+  .exp-badge {
+    background: rgba(125,249,194,0.1); border: 1px solid rgba(125,249,194,0.2);
+    color: var(--accent); font-size: 0.75rem; letter-spacing: 0.04em;
+    padding: 0.3rem 0.9rem; border-radius: 100px; font-weight: 500; white-space: nowrap;
+    height: fit-content;
+  }
+  .exp-period { color: var(--muted); font-size: 0.85rem; margin-top: 0.2rem; }
+  .exp-body p { color: var(--muted); font-weight: 300; margin-bottom: 1.5rem; line-height: 1.8; }
+  .exp-achievements { display: flex; flex-direction: column; gap: 0.6rem; }
+  .achievement {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.8rem 1rem;
+  }
+  .achievement-star { color: #fbbf24; font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .achievement span { font-size: 0.875rem; color: var(--text); font-weight: 400; }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--bg3); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem; display: flex; align-items: center; gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(167,139,250,0.3); transform: translateY(-3px); }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(167,139,250,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cert-info h4 {
+    font-family: var(--font-head); font-size: 0.88rem; font-weight: 700;
+    color: var(--text); line-height: 1.4; margin-bottom: 0.2rem;
+  }
+  .cert-info p { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; max-width: 640px;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+  }
+  .edu-icon {
+    width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px;
+    background: rgba(96,165,250,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 1.6rem;
+  }
+  .edu-info h3 {
+    font-family: var(--font-head); font-size: 1.1rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.3rem;
+  }
+  .edu-info .degree { color: var(--accent2); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .edu-info .years { color: var(--muted); font-size: 0.82rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  #contact .section-tag { margin-bottom: 1rem; }
+  #contact h2.section-title { margin-bottom: 1rem; }
+  #contact p.contact-sub { color: var(--muted); max-width: 480px; margin-bottom: 2.5rem; font-weight: 300; }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .contact-pill {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.75rem 1.5rem;
+    color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .contact-icon { font-size: 0.9rem; }
+
+  /* ── SCROLLING TICKER ── */
+  .ticker-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 1.1rem 0; background: var(--bg3);
+  }
+  .ticker {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker span {
+    font-family: var(--font-head); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .ticker span em { color: var(--accent); font-style: normal; margin-right: 1.5rem; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 5vw;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    nav ul { gap: 1rem; }
+    .hero-stats { gap: 2rem; }
+    .about-visual { grid-template-columns: 1fr; }
+    .about-card.span2 { grid-column: span 1; }
+    .exp-head { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">VS<span>.</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-tag">Available for Data Analyst roles</div>
+  <h1 class="hero-title">Vamsi<br/>Singh <em>Bondili</em></h1>
+  <p class="hero-sub">
+    Aspiring Data Analyst with 1.7+ years at Amazon — turning raw data into business insights with SQL, Python, Power BI &amp; Tableau.
+  </p>
+  <div class="hero-actions">
+    <a href="#experience" class="btn btn-primary">View Experience ↓</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">1.7+</span>
+      <span class="stat-label">Years at Amazon</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">#1</span>
+      <span class="stat-label">5-Star Rating Rank</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3x</span>
+      <span class="stat-label">Peak Performer</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Core Tech Skills</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><em>★</em>SQL</span><span><em>★</em>Python</span><span><em>★</em>Power BI</span>
+    <span><em>★</em>Tableau</span><span><em>★</em>Data Analytics</span><span><em>★</em>Amazon</span>
+    <span><em>★</em>Operational Reporting</span><span><em>★</em>Data Visualization</span>
+    <!-- duplicate for seamless loop -->
+    <span><em>★</em>SQL</span><span><em>★</em>Python</span><span><em>★</em>Power BI</span>
+    <span><em>★</em>Tableau</span><span><em>★</em>Data Analytics</span><span><em>★</em>Amazon</span>
+    <span><em>★</em>Operational Reporting</span><span><em>★</em>Data Visualization</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">01 — About Me</div>
+  <h2 class="section-title">The story so <span>far</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>results-oriented professional</strong> with hands-on experience in Amazon's high-accountability operations environment — where every decision is data-driven and every metric matters.
+      </p>
+      <p>
+        My role exposed me to how data shapes operational decisions at scale, igniting a passion for <strong>Data Analytics</strong>. I hold a B.Tech in Electronics &amp; Communication Engineering and have been independently advancing my skills in SQL, Python, Power BI, and Tableau.
+      </p>
+      <p>
+        I thrive on transforming messy, complex datasets into clean, <strong>actionable business insights</strong> — and I'm actively seeking opportunities to do exactly that in an IT environment.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-card-icon">📊</div>
+        <h4>Data-Driven</h4>
+        <p>Built operational reports & tracking logs at Amazon that fed real business decisions.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎯</div>
+        <h4>Detail-Oriented</h4>
+        <p>Surveillance monitoring and escalation management sharpened my precision mindset.</p>
+      </div>
+      <div class="about-card span2">
+        <div class="about-card-icon">🚀</div>
+        <h4>Continuously Learning</h4>
+        <p>Actively upskilling in SQL, Python, Tableau &amp; Power BI — certified via Goldman Sachs &amp; Accenture simulations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">02 — Skills</div>
+  <h2 class="section-title">Technical <span>toolkit</span></h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon green">🗄️</div>
+        <h3>SQL</h3>
+      </div>
+      <p>Writing queries, joins, aggregations, and subqueries to extract and manipulate data from relational databases.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Querying & Filtering</span><span>80%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Joins & Aggregation</span><span>75%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon purple">🐍</div>
+        <h3>Python</h3>
+      </div>
+      <p>Data analysis with Pandas and NumPy; visualization using Matplotlib and Seaborn for exploratory analysis.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Data Wrangling</span><span>72%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" style="width:72%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>EDA & Visualization</span><span>68%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill purple" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon amber">📈</div>
+        <h3>Power BI</h3>
+      </div>
+      <p>Building interactive dashboards and reports, DAX formulas, and connecting multiple data sources for business storytelling.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Dashboard Design</span><span>78%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%; background:#fbbf24"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>DAX & Measures</span><span>65%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%; background:#fbbf24"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-top">
+        <div class="skill-icon blue">📉</div>
+        <h3>Tableau</h3>
+      </div>
+      <p>Creating compelling data visualizations, trend analysis charts, and interactive stories that communicate insights clearly.</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Visual Storytelling</span><span>74%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill blue" style="width:74%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Chart Design</span><span>70%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill blue" style="width:70%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">03 — Experience</div>
+  <h2 class="section-title">Where I've <span>worked</span></h2>
+  <div class="exp-wrapper">
+    <div class="exp-card">
+      <div class="exp-head">
+        <div class="exp-logo">amzn</div>
+        <div class="exp-meta">
+          <h3>Virtual Customer Service Associate</h3>
+          <div class="company">Amazon</div>
+          <div class="exp-period">September 2024 – Present · Hyderabad</div>
+        </div>
+        <div class="exp-badge">Current</div>
+      </div>
+      <div class="exp-body">
+        <p>
+          Managing end-to-end customer interactions in a high-volume environment while contributing to operational efficiency through data tracking, surveillance monitoring, and cross-functional coordination. Prepared and maintained shift-level reports and data tracking logs to support operational decision-making.
+        </p>
+        <div class="exp-achievements">
+          <div class="achievement">
+            <div class="achievement-star">★</div>
+            <span>Ranked #1 in team for 5-Star customer ratings — consistently outperforming peers in satisfaction scores</span>
+          </div>
+          <div class="achievement">
+            <div class="achievement-star">★</div>
+            <span>Awarded Employee of the Month for outstanding performance and work ethic</span>
+          </div>
+          <div class="achievement">
+            <div class="achievement-star">★</div>
+            <span>Recognized as Top Performer during Peak Season — maintaining excellence under high-pressure conditions</span>
+          </div>
+          <div class="achievement">
+            <div class="achievement-star">★</div>
+            <span>Awarded the Peak Performer Award for exceptional contributions during Amazon's highest-demand period</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-tag">04 — Certifications</div>
+  <h2 class="section-title">Credentials &amp; <span>learning</span></h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div class="cert-info">
+        <h4>Java Programming</h4>
+        <p>Certification in core Java fundamentals</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏦</div>
+      <div class="cert-info">
+        <h4>Goldman Sachs</h4>
+        <p>Software Engineering Job Simulation</p>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💼</div>
+      <div class="cert-info">
+        <h4>Accenture Nordics</h4>
+        <p>Developer Job Simulation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">05 — Education</div>
+  <h2 class="section-title">Academic <span>background</span></h2>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-info">
+      <h3>Sri Vasavi Engineering College</h3>
+      <div class="degree">B.Tech — Electronics &amp; Communication Engineering</div>
+      <div class="years">2019 – 2023 · Tadepalligudem, Andhra Pradesh</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">06 — Contact</div>
+  <h2 class="section-title">Let's <span>connect</span></h2>
+  <p class="contact-sub">
+    Open to Data Analyst opportunities in the IT sector. Let's talk about turning data into impact.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:vamsisingh2002@gmail.com" class="contact-pill">
+      <span class="contact-icon">✉</span> vamsisingh2002@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/vamsisingh" target="_blank" class="contact-pill">
+      <span class="contact-icon">🔗</span> LinkedIn
+    </a>
+    <a href="tel:+916305086635" class="contact-pill">
+      <span class="contact-icon">📞</span> +91 63050 86635
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Vamsi Singh Bondili. All rights reserved.</span>
+  <span>Built with care · Aspiring Data Analyst</span>
+</footer>
+
+</body>
+</html>
